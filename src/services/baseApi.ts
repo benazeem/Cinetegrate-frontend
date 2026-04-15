@@ -10,7 +10,7 @@ const rawBaseQuery = fetchBaseQuery({
     ? import.meta.env.VITE_API_URL
     : import.meta.env.VITE_API_LOCAL_URL,
   credentials: 'include',
-  prepareHeaders: (headers, { arg }) => {
+  prepareHeaders: (headers) => {
     const csrfToken = document.cookie
       .split('; ')
       .find((row) => row.startsWith('csrf-token='))
@@ -21,14 +21,7 @@ const rawBaseQuery = fetchBaseQuery({
     }
 
     headers.set('Accept', 'application/json');
-    // Don't set Content-Type for FormData — browser sets it automatically with boundary
-    const body =
-      typeof arg === 'object' && arg !== null && 'body' in arg
-        ? (arg as any).body
-        : null;
-    if (!(body instanceof FormData)) {
-      headers.set('Content-Type', 'application/json');
-    }
+
     return headers;
   },
 });

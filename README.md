@@ -124,17 +124,12 @@ src/
   validation/      # Zod schemas
 ```
 
-## Why This Project Is Useful In Hiring Reviews
+## Key Areas To Explore
 
-This repository demonstrates practical frontend engineering for a real product workflow:
+For a deeper understanding of the architecture and patterns used:
 
-- complex routing and authentication patterns,
-- typed API orchestration at scale,
-- maintainable component/state architecture,
-- UX-focused multi-step application flow.
-
-If you are evaluating this project as a recruiter or hiring manager, start with:
-
-- `src/App.tsx` (route design and auth boundaries)
-- `src/services/baseApi.ts` (API integration strategy)
-- `src/pages/authOnly/SingleProject.tsx` (feature-level orchestration)
+- `src/App.tsx` — route design and auth boundaries
+- `src/services/baseApi.ts` — API integration strategy with credential handling
+- `src/pages/authOnly/SingleProject.tsx` — feature-level component orchestration
+- `src/features/authSlice.ts` — Redux state management for authentication
+- `src/routes/GuestRoute.tsx` and `ProtectedRoute.tsx` — auth guard patterns
