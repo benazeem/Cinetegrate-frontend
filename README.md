@@ -1,73 +1,140 @@
-# React + TypeScript + Vite
+# Cinetegrate Frontend (Imagine Reels)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend for an AI video creation platform that turns ideas into structured stories, scenes, assets, narration, and final video outputs.
 
-Currently, two official plugins are available:
+## Snapshot
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Product focus: creator workflow from idea to rendered short video.
+- Frontend scope: authenticated SaaS app with route guards, stateful multi-step pipeline, and API-driven project/stories/scenes management.
+- Tech stack: React 19, TypeScript, Redux Toolkit + RTK Query, React Router 7, Tailwind CSS 4, Radix UI/shadcn, Vite 7.
+- Engineering themes: modular feature architecture, resilient auth session handling, typed API contracts, and reusable UI primitives.
 
-## React Compiler
+## What This App Does
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- User authentication and session-based access control.
+- Project management (create, list, view, update status/visibility, delete).
+- Story pipeline with step-by-step progression (story, scenes, narration, output flow).
+- Scene and asset workflow support.
+- User profile and app settings pages.
+- Public marketing/help pages (About, Docs, Tutorials, API, policies).
 
-## Expanding the ESLint configuration
+## Technical Highlights
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Route-level protection with authenticated and guest-only boundaries.
+- Deep-link-safe auth redirect behavior for protected URLs.
+- Centralized API layer via RTK Query with:
+  - credentialed requests,
+  - CSRF header injection,
+  - automatic 401 refresh-session retry.
+- Typed domain modeling for projects, stories, scenes, narration, and users.
+- Feature-sliced organization: `components`, `features`, `services`, `pages`, `types`, `constants`.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Architecture At A Glance
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- State management:
+  - Global state in Redux Toolkit slices.
+  - Server cache and API mutations in RTK Query.
+- Routing:
+  - Public routes and protected `/app/*` routes.
+  - Guard components for guest/auth flows.
+- API integration:
+  - Base API configured in `src/services/baseApi.ts`.
+  - Service modules per domain (auth, projects, stories, scenes, assets, narration, user).
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Core Stack
+
+- Framework: React 19 + TypeScript
+- Build tool: Vite 7
+- Styling: Tailwind CSS 4
+- UI primitives: Radix UI + shadcn patterns
+- State/API: Redux Toolkit + RTK Query
+- Routing: React Router 7
+- Forms/validation: React Hook Form + Zod
+
+## Getting Started
+
+### 1) Prerequisites
+
+- Node.js 20+
+- npm 10+
+
+### 2) Install dependencies
+
+```bash
+npm ci
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 3) Configure environment
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Create `.env.local` in the project root:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```env
+VITE_API_LOCAL_URL=http://localhost:3000
+VITE_API_URL=https://your-production-api.example.com
 ```
+
+Notes:
+
+- Development uses `VITE_API_LOCAL_URL`.
+- Production build/runtime uses `VITE_API_URL`.
+
+### 4) Run locally
+
+```bash
+npm run dev
+```
+
+App runs at `http://localhost:5173` by default.
+
+## Available Scripts
+
+- `npm run dev` - Start Vite development server
+- `npm run build` - Type-check and build production bundle
+- `npm run preview` - Preview production build locally
+- `npm run lint` - Run ESLint
+
+## Docker (Development)
+
+Build image:
+
+```bash
+docker build -t cintegrate-frontend .
+```
+
+Run container:
+
+```bash
+docker run --rm -p 5173:5173 cintegrate-frontend
+```
+
+## Project Structure
+
+```text
+src/
+  components/      # reusable UI + domain components
+  constants/       # domain constants
+  features/        # Redux slices
+  hooks/           # custom hooks (auth bootstrap, theme, redux helpers)
+  pages/           # route-level pages (public and auth-only)
+  routes/          # route guards
+  services/        # RTK Query API services
+  store/           # Redux store config
+  types/           # TypeScript domain types
+  utils/           # shared utility functions
+  validation/      # Zod schemas
+```
+
+## Why This Project Is Useful In Hiring Reviews
+
+This repository demonstrates practical frontend engineering for a real product workflow:
+
+- complex routing and authentication patterns,
+- typed API orchestration at scale,
+- maintainable component/state architecture,
+- UX-focused multi-step application flow.
+
+If you are evaluating this project as a recruiter or hiring manager, start with:
+
+- `src/App.tsx` (route design and auth boundaries)
+- `src/services/baseApi.ts` (API integration strategy)
+- `src/pages/authOnly/SingleProject.tsx` (feature-level orchestration)
