@@ -23,10 +23,8 @@ export function Profile() {
         {toast.error('Failed to load profile')}
       </div>
     );
-  }
-
-  console.log('Main Profile Page', profile);
-
+  }  
+  
   return (
     <div className="min-h-screen">
       <main className="max-w-6xl mx-auto px-4 sm:px-6 pb-8 space-y-8">

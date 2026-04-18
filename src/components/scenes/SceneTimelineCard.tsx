@@ -125,13 +125,7 @@ export function SceneTimelineCard({
     try {
       const formData = new FormData();
       formData.append('sceneImage', file);
-
-      console.log(
-        'FormData entries:',
-        Array.from(formData.entries()),
-        'Scene ID:',
-        scene.id
-      );
+ 
       await uploadImage({
         sceneId: scene.id,
         file: formData,
@@ -174,12 +168,7 @@ export function SceneTimelineCard({
   };
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    console.log(
-      'File input changed:',
-      event.target.files,
-      'Asset type:',
-      assetType
-    );
+     
     const file = event.target.files?.[0];
     if (!file) return;
     if (assetType === 'image') {

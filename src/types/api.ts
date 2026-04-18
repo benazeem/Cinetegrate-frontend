@@ -6,6 +6,12 @@ export interface ApiResponse<T> {
   data: T;
 }
 
+export interface ApiCsrfResponse<T> {
+  csrfToken: string;
+  data: T;
+  message: string;
+}
+
 /** Paginated list responses wrap in { message, data: { items, pagination } } */
 export interface PaginatedApiResponse<T> {
   message: string;

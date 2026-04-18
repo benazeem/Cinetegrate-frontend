@@ -37,7 +37,6 @@ import { LoaderCircle } from 'lucide-react';
 import CreateStory from './pages/authOnly/CreateStory.tsx';
 import { ThemeProvider } from '@/hooks/useTheme';
 
-/** Redirects unauthenticated users to /login, passes through authenticated ones */
 function RequireAuth({
   children,
   isAuth,
@@ -71,12 +70,15 @@ function App() {
     (state: RootState) => state.authBootstrap.checked
   );
 
-  const { isSuccess: isAuth, isLoading: isAuthLoading, isUninitialized } =
-    useGetMeQuery(undefined, {
+  const {
+    isSuccess: isAuth,
+    isLoading,
+    isUninitialized,
+  } = useGetMeQuery(undefined, {
     skip: !authChecked,
   });
 
-  const isAuthChecking = !authChecked || isUninitialized || isAuthLoading;
+  const isAuthChecking = !authChecked || isLoading || isUninitialized;
 
   if (!authChecked) {
     return (
@@ -122,7 +124,6 @@ function App() {
                 </GuestRoute>
               }
             />
-
 
             <Route path="app">
               <Route

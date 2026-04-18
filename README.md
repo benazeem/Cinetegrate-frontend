@@ -69,7 +69,6 @@ npm ci
 Create `.env.local` in the project root:
 
 ```env
-VITE_API_LOCAL_URL=http://localhost:3000
 VITE_API_URL=https://your-production-api.example.com
 ```
 

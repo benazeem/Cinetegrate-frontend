@@ -94,8 +94,7 @@ export function Projects() {
     page: Number(updatedParams.page),
     limit: Number(updatedParams.limit),
   });
-
-  console.log('Projects data:', projects);
+ 
 
   useEffect(() => {
     if (!projects?.pagination) return;
@@ -157,7 +156,7 @@ export function Projects() {
       setSelectMany([]);
       setSelectAll(false);
       return;
-    }
+    } 
 
     await deleteManyProjects({
       projectIds: selectMany,

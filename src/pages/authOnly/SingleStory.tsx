@@ -24,7 +24,6 @@ export default function SingleStory() {
   }>();
 
   const { data: story } = useGetStoryByIdQuery(storyId!);
-  console.log('Story data:', story);
   const { data: scenes } = useGetStoryScenesQuery(storyId!);
   const { data: narration } = useGetActiveNarrationQuery(storyId!);
 
@@ -46,7 +45,7 @@ export default function SingleStory() {
   }
 
   async function handleSaveAndNext() {
-    if (isProcessing) return; 
+    if (isProcessing) return;
 
     setIsProcessing(true);
 

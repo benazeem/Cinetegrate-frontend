@@ -10,21 +10,10 @@ import type {
   Project,
   ProjectStatus,
   ProjectVisibility,
-  GenerationCounts,
   CreateProjectPayload,
   UpdateProjectPayload,
   UpdateManyProjectsPayload,
 } from '@/types/project';
-
-// Re-export all types so components can import from this file without changes
-export type { Project, ProjectStatus, ProjectVisibility, GenerationCounts };
-export type { PaginationParams, PaginatedResponse };
-export type { PaginationMeta } from '@/types/api';
-export type {
-  CreateProjectPayload,
-  UpdateProjectPayload,
-  UpdateManyProjectsPayload,
-};
 
 export type GetProjectsParams = PaginationParams & { status?: ProjectStatus };
 

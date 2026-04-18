@@ -33,8 +33,7 @@ export function LoginForm({ className,
   const [login, { isLoading, error }] = useLoginMutation();
   const navigate = useNavigate();
 
-  async function onSubmit(data: loginType) {
-    console.log(data)
+  async function onSubmit(data: loginType) { 
     try {
       await login(data).unwrap();
       toast.success("Login successful!");

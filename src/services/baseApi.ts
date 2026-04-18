@@ -4,17 +4,26 @@ import type {
   FetchArgs,
   FetchBaseQueryError,
 } from '@reduxjs/toolkit/query';
+import { getCsrfToken, setCsrfToken } from '@/lib/csrfStore';
+
+type RefreshSessionResponse = {
+  csrfToken?: string;
+};
 
 const rawBaseQuery = fetchBaseQuery({
-  baseUrl: import.meta.env.PROD
-    ? import.meta.env.VITE_API_URL
-    : import.meta.env.VITE_API_LOCAL_URL,
+  baseUrl: import.meta.env.VITE_API_URL,
   credentials: 'include',
-  prepareHeaders: (headers) => {
-    const csrfToken = document.cookie
-      .split('; ')
-      .find((row) => row.startsWith('csrf-token='))
-      ?.split('=')[1];
+  prepareHeaders: (headers, { endpoint }) => {
+    const csrfToken = getCsrfToken();
+
+    const isPublicEndpoint =
+      endpoint === 'login' ||
+      endpoint === 'register' ||
+      endpoint === 'refreshSession';
+
+    if (!csrfToken && !isPublicEndpoint) {
+      throw new Error('🚨 CSRF NOT INITIALIZED');
+    }
 
     if (csrfToken) {
       headers.set('x-csrf-token', csrfToken);
@@ -44,6 +53,12 @@ const baseQueryWithReauth: BaseQueryFn<
     api.dispatch({ type: 'auth/logout' });
     return result;
   }
+
+  const refreshData = refreshResult.data as RefreshSessionResponse;
+  if (refreshData?.csrfToken) {
+    setCsrfToken(refreshData.csrfToken);
+  }
+
   result = await rawBaseQuery(args, api, extraOptions);
   return result;
 };

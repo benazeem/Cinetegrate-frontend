@@ -193,10 +193,7 @@ export default forwardRef<SaveRef, NarrationEditorProps>(
       }
 
       const sourceSegments = activeNarration.narrationSegments ?? [];
-
-      console.log('Active narration:', activeNarration);
-      console.log('Source segments from narration:', sourceSegments);
-
+ 
       if (Array.isArray(sourceSegments) && sourceSegments.length > 0) {
         return normalizeSegments(toEditableSegments(sourceSegments));
       }
@@ -221,8 +218,7 @@ export default forwardRef<SaveRef, NarrationEditorProps>(
 
       return [];
     }, [activeNarration, draftSegmentsByNarrationId, limit]);
-
-    console.log(segments);
+ 
 
     const currentTime = activeNarration?.id
       ? (currentTimeByNarrationId[activeNarration?.id] ?? 0)
