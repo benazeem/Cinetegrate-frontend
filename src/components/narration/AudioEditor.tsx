@@ -13,7 +13,7 @@ import {
 } from '@/services/audioApi';
 
 import { useGetNarrationByIdQuery } from '@/services/narrationApi';
-import type { AudioAsset } from '@/services/audioApi';
+import type { AudioAsset } from '@/types/audio.types';
 
 interface Props {
   narrationId: string;

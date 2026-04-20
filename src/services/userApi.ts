@@ -1,5 +1,5 @@
 import { baseApi } from './baseApi';
-import type { ApiResponse } from '@/types/api';
+import type { ApiResponse } from '@/types/api.types';
 import type {
   UserProfile,
   UserSettings,
@@ -11,7 +11,7 @@ import type {
   UpdatePasswordPayload,
   UpdateEmailPayload,
   DeleteAllSessionsPayload,
-} from '@/types/user';
+} from '@/types/user.types';
 
 export const userApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({

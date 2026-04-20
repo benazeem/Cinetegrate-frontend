@@ -3,8 +3,8 @@ import type {
   ApiResponse,
   PaginatedApiResponse,
   PaginatedResponse,
-} from '@/types/api';
-import { normalizePaginatedResponse } from '@/types/api';
+} from '@/types/api.types';
+import { normalizePaginatedResponse } from '@/types/api.types';
 import type {
   ContextProfile,
   CreateContextProfilePayload,

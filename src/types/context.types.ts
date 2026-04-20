@@ -1,5 +1,3 @@
-// ─── ContextProfile types (matches backend sanitizeContextProfileResponse) ─────
-
 export type ContextScope = 'project' | 'global';
 export type SeverityLevel = 'hard' | 'soft';
 
@@ -20,7 +18,6 @@ export interface ContextCharacter {
   imageUrl?: string;
 }
 
-/** Sanitized context profile — uses id, never exposes userId/projectId raw */
 export interface ContextProfile {
   id: string;
   name: string;
@@ -40,8 +37,6 @@ export interface ContextProfile {
   createdAt: string;
   updatedAt: string;
 }
-
-// ─── ContextProfile payloads ──────────────────────────────────────────────────
 
 export interface CreateContextProfilePayload {
   projectId?: string;

@@ -4,8 +4,8 @@ import type {
   PaginatedApiResponse,
   PaginatedResponse,
   PaginationParams,
-} from '@/types/api';
-import { normalizePaginatedResponse } from '@/types/api';
+} from '@/types/api.types';
+import { normalizePaginatedResponse } from '@/types/api.types';
 import type {
   Story,
   CreateStoryPayload,

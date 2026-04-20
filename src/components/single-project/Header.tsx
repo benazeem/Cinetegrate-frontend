@@ -11,7 +11,7 @@ import {
   Trash2,
 } from 'lucide-react';
 
-import type { Project } from '@/services/projectsApi';
+import type { Project } from '@/types/project.types';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,

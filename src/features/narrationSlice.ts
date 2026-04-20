@@ -1,7 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { narrationApi } from '@/services/narrationApi';
-import type { Narration } from '@/types/narration';
-import type { PaginatedResponse } from '@/types/api';
+import type { Narration } from '@/types/narration.types';
+import type { PaginatedResponse } from '@/types/api.types';
 
 interface NarrationState {
   narrations: Narration[];

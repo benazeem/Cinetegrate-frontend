@@ -1,5 +1,3 @@
-// ─── Project types (matches backend sanitizeProjectResponse output) ───────────
-
 export type ProjectStatus = 'active' | 'draft' | 'archive' | 'delete';
 export type ProjectVisibility = 'public' | 'private';
 
@@ -11,7 +9,6 @@ export interface GenerationCounts {
   videosGenerated: number;
 }
 
-/** List-level project — returned in paginated list responses */
 export interface ProjectListItem {
   id: string;
   title: string;
@@ -22,13 +19,10 @@ export interface ProjectListItem {
   updatedAt: string;
 }
 
-/** Full project detail — returned by /api/projects/:projectId */
 export interface Project extends ProjectListItem {
   defaultContextProfileId?: string;
   generationCounts?: GenerationCounts;
 }
-
-// ─── Project payloads ─────────────────────────────────────────────────────────
 
 export interface CreateProjectPayload {
   title: string;

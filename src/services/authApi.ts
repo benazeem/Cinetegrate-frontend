@@ -1,5 +1,5 @@
 import { baseApi } from './baseApi';
-import type { ApiCsrfResponse, ApiResponse } from '@/types/api';
+import type { ApiCsrfResponse, ApiResponse } from '@/types/api.types';
 import type {
   AuthUser,
   LoginPayload,
@@ -8,7 +8,7 @@ import type {
   ResetPasswordPayload,
   VerifyEmailPayload,
   VerifyUpdateEmailPayload,
-} from '@/types/auth';
+} from '@/types/auth.types';
 
 export const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({

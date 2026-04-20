@@ -6,7 +6,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from '@/components/ui/pagination';
-import type { PaginationMeta, PaginationParams } from '@/services/projectsApi';
+import type { PaginationMeta, PaginationParams } from '@/types/api.types';
 
 interface ParamsData extends PaginationParams {
   status: string;

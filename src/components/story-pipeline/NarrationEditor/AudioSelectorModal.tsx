@@ -5,9 +5,8 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import type { AudioAsset } from '@/services/audioApi';
-
+} from '@/components/ui/dialog'; 
+import type { AudioAsset } from '@/types/audio.types';
 type AudioSelectorModalProps = {
   open: boolean;
   onClose: () => void;

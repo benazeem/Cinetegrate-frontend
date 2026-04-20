@@ -1,5 +1,5 @@
 import { baseApi } from './baseApi';
-import type { ApiResponse } from '@/types/api';
+import type { ApiResponse } from '@/types/api.types';
 import type {
   Scene,
   SceneCountResponse,
@@ -10,7 +10,7 @@ import type {
   RegenerateScenePayload,
   UploadScenesJSONPayload,
   DurationPayload,
-} from '@/types/scene';
+} from '@/types/scene.types';
 
 export const scenesApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({

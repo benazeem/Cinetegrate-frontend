@@ -4,15 +4,15 @@ import type {
   PaginatedApiResponse,
   PaginatedResponse,
   PaginationParams,
-} from '@/types/api';
-import { normalizePaginatedResponse } from '@/types/api';
+} from '@/types/api.types';
+import { normalizePaginatedResponse } from '@/types/api.types';
 import type {
   AudioAsset,
   GenerateAudioAssetPayload,
   RegenerateAudioAssetPayload,
   SetActiveAudioAssetPayload,
   BulkAudioAssetIdsPayload,
-} from '@/types/audio';
+} from '@/types/audio.types';
 
 export const audioApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({

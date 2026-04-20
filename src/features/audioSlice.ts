@@ -1,7 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { audioApi } from '@/services/audioApi';
-import type { AudioAsset } from '@/types/audio';
-import type { PaginatedResponse } from '@/types/api';
+import type { AudioAsset } from '@/types/audio.types';
+import type { PaginatedResponse } from '@/types/api.types';
 
 interface AudioState {
   audioAssets: AudioAsset[];

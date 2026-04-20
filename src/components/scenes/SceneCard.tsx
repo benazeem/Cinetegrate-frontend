@@ -8,7 +8,7 @@ import {
   CardContent,
   CardFooter,
 } from '@/components/ui/card';
-import type { Scene } from '@/types/scene';
+import type { Scene } from '@/types/scene.types';
 
 export type ImportanceLevel = 'low' | 'medium' | 'high';
 

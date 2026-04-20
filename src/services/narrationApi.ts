@@ -4,14 +4,14 @@ import type {
   PaginatedApiResponse,
   PaginatedResponse,
   PaginationParams,
-} from '@/types/api';
-import { normalizePaginatedResponse } from '@/types/api';
+} from '@/types/api.types';
+import { normalizePaginatedResponse } from '@/types/api.types';
 import type {
   Narration,
   RegenerateNarrationPayload,
   UploadNarrationJSONPayload,
   UpdateNarrationSegmentsPayload,
-} from '@/types/narration';
+} from '@/types/narration.types';
 
 export type SanitizedNarration = Narration;
 

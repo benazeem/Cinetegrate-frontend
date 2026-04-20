@@ -4,9 +4,9 @@ import type {
   PaginatedApiResponse,
   PaginatedResponse,
   PaginationParams,
-} from '@/types/api';
-import { normalizePaginatedResponse } from '@/types/api';
-import type { SceneAsset, BulkAssetIdsPayload } from '@/types/sceneAsset';
+} from '@/types/api.types';
+import { normalizePaginatedResponse } from '@/types/api.types';
+import type { SceneAsset, BulkAssetIdsPayload } from '@/types/sceneAsset.types';
 
 export const sceneAssetsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({

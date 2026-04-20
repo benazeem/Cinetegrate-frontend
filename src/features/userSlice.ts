@@ -1,7 +1,7 @@
 // store/slices/userSlice.ts
 import { createSlice } from '@reduxjs/toolkit';
 import { userApi } from '@/services/userApi';
-import type { UserProfile, UserSettings, UserSession } from '@/types/user';
+import type { UserProfile, UserSettings, UserSession } from '@/types/user.types';
 
 interface UserState {
   profile: UserProfile | null;

@@ -15,8 +15,9 @@ import {
   useUpdateProjectStatusMutation,
   useUpdateProjectVisibilityMutation,
   useDeleteProjectMutation,
-  type Project,
 } from '@/services/projectsApi';
+import {
+  type Project} from '@/types/project.types';
 import { useGetProjectStoriesQuery } from '@/services/storyApi';
 import { useListContextProfilesQuery } from '@/services/contextProfileApi';
 

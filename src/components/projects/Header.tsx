@@ -1,5 +1,5 @@
 import QueryControls, { type SortOrder } from '../shared/QueryControls';
-import type { PaginationMeta } from '@/services/projectsApi';
+import type { PaginationMeta } from '@/types/api.types';
 
 type HeaderProps = {
   projectType: string;

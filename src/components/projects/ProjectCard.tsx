@@ -20,7 +20,7 @@ import {
 import { Tilt } from '@/components/ui/tilt';
 import { useNavigate } from 'react-router';
 import { Button } from '../ui/button';
-import type { GenerationCounts } from '@/services/projectsApi';
+import type { GenerationCounts } from '@/types/project.types';
 import { EMPTY_GENERATION_COUNTS } from '@/constants/project';
 
 interface ProjectCardProps {

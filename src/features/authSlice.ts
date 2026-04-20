@@ -1,7 +1,7 @@
 // store/slices/authSlice.ts
 import { createSlice } from '@reduxjs/toolkit';
 import { authApi } from '@/services/authApi';
-import type { AuthUser } from '@/types/auth';
+import type { AuthUser } from '@/types/auth.types';
 
 interface AuthState {
   isAuthenticated: boolean;

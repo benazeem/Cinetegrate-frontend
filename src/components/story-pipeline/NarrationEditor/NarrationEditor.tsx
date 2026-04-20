@@ -14,8 +14,9 @@ import {
   // useGetNarrationByIdQuery,
   useSwitchActiveNarrationMutation,
   useUpdateNarrationSegmentsMutation,
-  type NarrationSegment,
+  
 } from '@/services/narrationApi';
+import {type NarrationSegment} from '@/types/narration.types';
 import {
   useGenerateAudioAssetMutation,
   useGetAudioAssetsQuery,

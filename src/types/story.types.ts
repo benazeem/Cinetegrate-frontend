@@ -1,9 +1,11 @@
 import type { StoryIntent, StoryPlatform } from '@/constants/story';
 
-// ─── Story types (matches backend sanitizeStoryResponse output) ───────────────
-
 export type StoryStatus = 'active' | 'draft' | 'archive' | 'delete';
-export type StoryContentStatus = 'not-generated' | 'generating' | 'ready' | 'error';
+export type StoryContentStatus =
+  | 'not-generated'
+  | 'generating'
+  | 'ready'
+  | 'error';
 export type StoryAuthorType = 'ai' | 'user';
 
 export interface StoryContent {
@@ -15,7 +17,6 @@ export interface StoryContent {
   contentStatus?: StoryContentStatus;
 }
 
-/** Sanitized story — uses id, never exposes _id or userId */
 export interface Story {
   id: string;
   projectId?: string;
@@ -36,15 +37,13 @@ export interface Story {
   updatedAt: string;
 }
 
-// ─── Story payloads ───────────────────────────────────────────────────────────
-
 export interface CreateStoryPayload {
   title: string;
   description: string;
   timeLimit: number;
   platform?: StoryPlatform;
   intent?: StoryIntent;
-  status?: 'draft' | 'active';
+  status?: StoryStatus;
 }
 
 export interface UpdateStoryPayload {

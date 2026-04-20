@@ -4,8 +4,8 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import {
   useCreateStoryMutation,
-  type CreateStoryPayload,
 } from '@/services/storyApi';
+import type { CreateStoryPayload } from '@/types/story.types';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 

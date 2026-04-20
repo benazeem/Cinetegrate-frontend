@@ -1,6 +1,3 @@
-// ─── Shared API response wrappers ────────────────────────────────────────────
-
-/** Every backend endpoint returns { message, data } */
 export interface ApiResponse<T> {
   message: string;
   data: T;
@@ -12,7 +9,6 @@ export interface ApiCsrfResponse<T> {
   message: string;
 }
 
-/** Paginated list responses wrap in { message, data: { items, pagination } } */
 export interface PaginatedApiResponse<T> {
   message: string;
   data: {
@@ -21,7 +17,6 @@ export interface PaginatedApiResponse<T> {
   };
 }
 
-/** Some endpoints return { message, data: [], pagination } */
 export interface FlatPaginatedApiResponse<T> {
   message: string;
   data: T[];

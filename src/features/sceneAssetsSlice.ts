@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { sceneAssetsApi } from '@/services/sceneAssetsApi';
-import type { SceneAsset } from '@/types/sceneAsset';
+import type { SceneAsset } from '@/types/sceneAsset.types';
 
 interface SceneAssetsState {
   assets: SceneAsset[];

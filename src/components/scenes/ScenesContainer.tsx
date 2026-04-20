@@ -10,7 +10,7 @@ import { useGetStoryByIdQuery } from '@/services/storyApi';
 import { SceneTimelineCard } from './SceneTimelineCard';
 import { SceneDetailModal } from './SceneDetailModal';
 import { ScenesEmptyState } from './ScenesEmptyState';
-import type { SanitizedScene } from '@/types/scene';
+import type { SanitizedScene } from '@/types/scene.types';
 import { Plus, RefreshCw } from 'lucide-react';
 import { Button } from '../ui/button';
 import { toast } from 'sonner';

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { SceneCard } from "@/components/scenes/SceneCard";
-import type { Scene, ImageStatus } from "@/types/scene";
+import type { Scene, ImageStatus } from "@/types/scene.types";
 
 type Mode = "new" | "existing"; // new = full editing, existing = preview only
 

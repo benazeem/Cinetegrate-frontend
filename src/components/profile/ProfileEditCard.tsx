@@ -19,7 +19,7 @@ import {
   Youtube,
 } from 'lucide-react';
 
-import type { UserProfile } from '@/services/userApi';
+import type { UserProfile } from '@/types/user.types';
 import { toast } from 'sonner';
 
 export function ProfileEditCard({ profile }: { profile: UserProfile }) {

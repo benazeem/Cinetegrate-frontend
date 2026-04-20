@@ -1,10 +1,7 @@
-// ─── Audio types (matches backend sanitizeAudioAssetResponse output) ──────────
-
 export type AudioType = 'narration' | 'background' | 'effect';
 export type AudioGenerationSource = 'ai' | 'user';
 export type AudioStatus = 'not-generated' | 'generating' | 'ready' | 'error';
-
-/** Sanitized audio asset — uses id, never exposes userId */
+ 
 export interface AudioAsset {
   id: string;
   narrationId?: string;
@@ -21,9 +18,7 @@ export interface AudioAsset {
   createdAt: string;
   updatedAt: string;
 }
-
-// ─── Audio payloads ───────────────────────────────────────────────────────────
-
+ 
 export interface GenerateAudioAssetPayload {
   voiceId: string;
   prompt?: string;
