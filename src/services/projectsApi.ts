@@ -4,8 +4,8 @@ import type {
   PaginatedResponse,
   PaginationParams,
   AnyPaginatedApiResponse,
-} from '@/types/api';
-import { normalizePaginatedResponse } from '@/types/api';
+} from '@/types/api.types';
+import { normalizePaginatedResponse } from '@/types/api.types';
 import type {
   Project,
   ProjectStatus,
@@ -13,7 +13,7 @@ import type {
   CreateProjectPayload,
   UpdateProjectPayload,
   UpdateManyProjectsPayload,
-} from '@/types/project';
+} from '@/types/project.types';
 
 export type GetProjectsParams = PaginationParams & { status?: ProjectStatus };
 

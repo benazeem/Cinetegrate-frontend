@@ -1,5 +1,5 @@
 import { SceneStatusBadge } from './SceneStatusBadge';
-import type { SanitizedScene } from '@/types/scene';
+import type { SanitizedScene } from '@/types/scene.types';
 import {
   Clock3,
   GripVertical,

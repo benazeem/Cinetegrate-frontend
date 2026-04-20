@@ -1,6 +1,6 @@
 import type { Story, StoryContent } from '@/types/story.types';
-import type { Scene } from '@/types/scene';
-import type { Narration } from '@/services/narrationApi';
+import type { Scene } from '@/types/scene.types';
+import type { Narration } from '@/types/narration.types';
 
 export type StepId =
   | 'story'

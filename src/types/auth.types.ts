@@ -5,9 +5,7 @@ export interface AuthUser {
   avatarUrl?: string | null;
   accountStatus: 'active' | 'deactivated' | 'suspended' | 'deleted';
 }
-
-// ─── Auth payloads ────────────────────────────────────────────────────────────
-
+ 
 export interface LoginPayload {
   email: string;
   password: string;

@@ -1,7 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { projectsApi } from '@/services/projectsApi';
-import type { Project } from '@/types/project';
-import type { PaginatedResponse } from '@/types/api';
+import type { Project } from '@/types/project.types';
+import type { PaginatedResponse } from '@/types/api.types';
 
 interface ProjectsState {
   projects: Project[];

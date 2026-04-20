@@ -1,4 +1,4 @@
-import type { ImageStatus } from '@/types/scene';
+import type { ImageStatus } from '@/types/scene.types';
  
 interface SceneStatusBadgeProps {
   status: ImageStatus;

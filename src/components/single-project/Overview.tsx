@@ -11,9 +11,9 @@ import { Plus, Video, BookOpen, Settings } from 'lucide-react';
 import EmptyState from '../shared/EmptyState';
 import StatusBadge from '../shared/StatusBadge';
 import Tag from '../shared/Tag';
-import type { Story } from '@/services/storyApi';
-import type { ContextProfile } from '@/services/contextProfileApi';
-import type { GenerationCounts } from '@/services/projectsApi';
+import type { Story } from '@/types/story.types';
+import type { ContextProfile } from '@/types/context.types';
+import type { GenerationCounts } from '@/types/project.types';
 
 type OverviewProps = {
   projectId: string;

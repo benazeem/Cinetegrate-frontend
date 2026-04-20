@@ -1,6 +1,8 @@
-// ─── Narration types (matches backend sanitizeNarrationResponse output) ────────
-
-export type NarrationStatus = 'not-generated' | 'generating' | 'ready' | 'error';
+export type NarrationStatus =
+  | 'not-generated'
+  | 'generating'
+  | 'ready'
+  | 'error';
 export type NarrationSource = 'ai' | 'user';
 
 export interface NarrationSegment {
@@ -23,7 +25,6 @@ export interface NarrationAudioAsset {
   type: 'narration' | 'background' | 'effect';
 }
 
-/** Sanitized narration — uses id, never exposes userId */
 export interface Narration {
   id: string;
   storyId: string;
@@ -37,8 +38,6 @@ export interface Narration {
   updatedAt: string;
   activeAudioAsset?: NarrationAudioAsset | null;
 }
-
-// ─── Narration payloads ───────────────────────────────────────────────────────
 
 export interface RegenerateNarrationPayload {
   extraPrompt: string;

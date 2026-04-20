@@ -9,12 +9,12 @@ import { Input } from '@/components/ui/input';
 import {
   useUpdateAvatarMutation,
   useDeleteAvatarMutation,
-  type UserProfile,
 } from '@/services/userApi';
+import type { UserProfile } from '@/types/user.types';
 import { useRef, useState, useMemo, useEffect } from 'react';
 import { Upload, Trash2, ImagePlus, X } from 'lucide-react';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { toast } from 'sonner'; 
+import { toast } from 'sonner';
 
 export function AvatarDialog({
   open,

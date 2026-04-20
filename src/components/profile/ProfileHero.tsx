@@ -21,7 +21,7 @@ import {
 import { useUpdateAvatarMutation } from '@/services/userApi';
 
 import { useRef } from 'react';
-import type { UserProfile } from '@/services/userApi';
+import type { UserProfile } from '@/types/user.types';
 
 export function ProfileHero({ profile }: { profile: UserProfile }) {
   const fileInput = useRef<HTMLInputElement>(null);

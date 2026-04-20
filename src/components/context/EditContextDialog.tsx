@@ -19,7 +19,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
-import type { ContextProfile } from '@/services/contextProfileApi';
+import type { ContextProfile } from '@/types/context.types';
 import { useAddStoryContextMutation } from '@/services/storyApi';
 import { useUpdateProjectContextProfileMutation } from '@/services/projectsApi';
 import {

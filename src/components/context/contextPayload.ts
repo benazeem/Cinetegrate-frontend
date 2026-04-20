@@ -1,4 +1,5 @@
-import type { ContextProfile } from '@/services/contextProfileApi';
+import type { ContextProfile } from "@/types/context.types";
+
 
 export type EditableContextPayload = {
   name: string;

@@ -13,20 +13,17 @@ export type SignupPayload = {
 export type User = {
   id: string;
 
-  // Identity
   email: string;
   username: string;
   displayName: string;
   avatarUrl?: string | null;
   bio?: string | null;
 
-  // Role & status
-  role: "user" | "admin";
+  role: 'user' | 'admin';
   emailVerified: boolean;
   phoneVerified?: boolean;
-  accountStatus: "active" | "deactive" | "delete";
+  accountStatus: 'active' | 'deactive' | 'delete';
 
-  // Plan & usage (UI-relevant only)
   plan?: {
     id: string;
     name?: string;
@@ -39,7 +36,6 @@ export type User = {
     lastResetAt: string;
   };
 
-  // Public profile links
   links?: {
     website?: string;
     youtube?: string;
@@ -50,7 +46,6 @@ export type User = {
     github?: string;
   };
 
-  // Settings exposed to UI
   notificationPrefs?: {
     emailOnJobComplete: boolean;
     inApp: boolean;
@@ -58,12 +53,11 @@ export type User = {
   };
 
   privacyPrefs?: {
-    profileVisibility: "private" | "public" | "unlisted";
+    profileVisibility: 'private' | 'public' | 'unlisted';
     showEmailOnProfile: boolean;
     showLinksOnProfile: boolean;
     allowDiscoverability: boolean;
   };
 
-  // Meta (useful for UI)
   createdAt?: string;
 };

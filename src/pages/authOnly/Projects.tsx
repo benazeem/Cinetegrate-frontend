@@ -8,8 +8,8 @@ import {
   usePermanentDeleteManyProjectsMutation,
   useRestoreManyProjectsMutation,
   useUnarchiveManyProjectsMutation,
-  type ProjectStatus,
 } from '@/services/projectsApi';
+import type { ProjectStatus } from '@/types/project.types';
 import Header from '@/components/projects/Header';
 import { Check } from 'lucide-react';
 import { useEffect, useState } from 'react';

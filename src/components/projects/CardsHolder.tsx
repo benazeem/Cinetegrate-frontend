@@ -1,4 +1,4 @@
-import type { Project, ProjectStatus } from '@/services/projectsApi';
+import type { Project, ProjectStatus } from '@/types/project.types';
 import { ProjectCard } from './ProjectCard';
 
 function CardsHolder({

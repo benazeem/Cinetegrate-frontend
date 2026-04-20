@@ -1,7 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { storyApi } from '@/services/storyApi';
 import type { Story } from '@/types/story.types';
-import type { PaginatedResponse } from '@/types/api';
+import type { PaginatedResponse } from '@/types/api.types';
 
 type PaginatedStoriesResponse = PaginatedResponse<Story>;
 

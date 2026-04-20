@@ -10,7 +10,7 @@ import {
 import { Textarea } from '../ui/textarea';
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
-import type { Scene } from '@/types/scene';
+import type { Scene } from '@/types/scene.types';
 
 interface SceneDetailModalProps {
   scene: Scene;

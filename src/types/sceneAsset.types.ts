@@ -4,8 +4,7 @@ export type AssetType = 'image' | 'video';
 export type AssetVisibility = 'private' | 'public';
 export type AssetGenerationSource = 'ai' | 'user';
 export type AssetStatus = 'not-generated' | 'generating' | 'ready' | 'error';
-
-/** Sanitized scene asset — uses id, never exposes userId */
+ 
 export interface SceneAsset {
   id: string;
   sceneId: string;
@@ -24,9 +23,7 @@ export interface SceneAsset {
   deletedAt?: string;
   createdAt: string;
   updatedAt: string;
-}
-
-// ─── SceneAsset payloads ──────────────────────────────────────────────────────
+} 
 
 export interface BulkAssetIdsPayload {
   assetIds: string[];
